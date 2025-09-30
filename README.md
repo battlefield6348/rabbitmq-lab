@@ -1,5 +1,21 @@
 # RabbitMQ 練習
 
+## 啟動 Lab
+
+`docker compose up -d`
+
+- 帳號: root
+- 密碼: root
+
+開啟: http://localhost:15672
+
+## 基本角色
+
+- Producer：發送訊息的人
+- Exchange：收訊息、根據規則轉送
+- Queue：存訊息的地方（先進先出）
+- Consumer：拿訊息的人
+
 ## 架構理解
 
 ```mermaid
