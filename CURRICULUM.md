@@ -13,9 +13,9 @@
     1. 撰寫 `producer.go`：連線至 RabbitMQ，宣告一個 Queue，並發送一條 "Hello World" 訊息。
     2. 撰寫 `consumer.go`：連線至 RabbitMQ，監聽同一個 Queue 並列印收到的訊息。
 - **驗收標準**：
-  - [ ] 成功建立連線與 Channel。
-  - [ ] Producer 發送後，可在 Management UI 看到 Queue 與訊息。
-  - [ ] Consumer 可正確接收並結束（或持續監聽）。
+  - [x] 成功建立連線與 Channel。
+  - [x] Producer 發送後，可在 Management UI 看到 Queue 與訊息。
+  - [x] Consumer 可正確接收並結束（或持續監聽）。
 
 ### Phase 2: Work Queues (任務分發)
 
