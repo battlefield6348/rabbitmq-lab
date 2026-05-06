@@ -2,6 +2,7 @@ package cmd
 
 import (
 	"fmt"
+	"math/rand"
 	"rabbitmq-lab/rabbitmq"
 
 	"github.com/spf13/cobra"
@@ -34,22 +35,27 @@ var producerCmd = &cobra.Command{
 		fmt.Println("Success open a channel")
 
 		// 2. 確保 Queue 存在
-		queue, err := chl.QueueDeclare("hello", false, false, false, false, nil)
+		queue, err := chl.QueueDeclare("hello", true, false, false, false, nil)
 		if err != nil {
 			panic(err)
 		}
 		fmt.Println("Success declare a queue", queue)
 
 		// 3. 發送訊息
-		body := "Hello World2"
+		sleepSecond := rand.Intn(10) + 1
+		body := "task"
+		for i := 0; i < sleepSecond; i++ {
+			body += "."
+		}
 		err = chl.Publish(
 			"",
 			queue.Name,
 			false,
 			false,
 			amqp.Publishing{
-				ContentType: "text/plain",
-				Body:        []byte(body),
+				ContentType:  "text/plain",
+				DeliveryMode: amqp.Persistent,
+				Body:         []byte(body),
 			})
 		if err != nil {
 			panic(err)

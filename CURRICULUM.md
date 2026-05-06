@@ -19,15 +19,15 @@
 
 ### Phase 2: Work Queues (任務分發)
 
-- **目標**：處理耗時任務與多個 Consumer 的分發。
+- **目標**：處理耗時任務與可靠的分發機制。
 - **任務**：
-    1. 模擬耗時任務（例如訊息包含句點 `.` 代表秒數）。
-    2. 實作 **Message Acknowledgment**，確保訊息不會因 Consumer 當機而遺失。
-    3. 實作 **Message Durability**，確保 RabbitMQ 重啟後訊息仍在。
-    4. 設定 **Fair Dispatch** (Prefetch count = 1)。
+    1. 模擬耗時任務：讓 Consumer 收到訊息後根據訊息中的句點數量進行 `time.Sleep`（例如：`task...` 代表休眠 3 秒）。
+    2. 實作 **Manual Ack**：關閉 Auto-Ack，確保在任務真正處理完畢後才回報給 RabbitMQ。
+    3. 實作 **Persistence**：確保 Queue 宣告為 `durable`，且發送訊息時設定為 `Persistent`。
+    4. 設定 **QoS (Prefetch count = 1)**：讓 RabbitMQ 在 Consumer 處理完前一筆任務前，不要發送新任務給它。
 - **驗收標準**：
-  - [ ] 啟動兩個 Consumer，觀察訊息是否平均且公平地分發。
-  - [ ] 關閉其中一個 Consumer，訊息應被重新分發給另一個 Consumer。
+  - [x] **公平分發驗證**：啟動兩個 Consumer，觀察訊息是否按處理速度分配（慢的拿少，快的拿多）。
+  - [x] **任務可靠性驗證**：在 Consumer 處理任務中途強行關閉它（例如 Ctrl+C），驗證該訊息是否會自動回到 Queue 並由另一個 Consumer 接手。
 
 ### Phase 3: Publish/Subscribe (廣播模式)
 
@@ -66,7 +66,7 @@
 - **任務**：
     1. 實作 **Publisher Confirms** (Wait / Batch / Async)。
     2. 深入理解 Consumer 的手動 Ack (Manual Acknowledgment)。
-- **驗驗標準**：
+- **驗收標準**：
   - [ ] 模擬連線中斷，驗證訊息補發機制。
 
 ### Phase 7: Dead Letter Exchanges (死信處理)
